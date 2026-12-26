@@ -148,7 +148,7 @@ def generate_code(request: CodeGeneratorRequest) -> CodeGeneratorResponse:
 
         response.file.append(
             CodeGeneratorResponseFile(
-                name=str(output_path),
+                name=output_path.as_posix(),
                 # Render and then format the output file
                 content=outputfile_compiler(output_file=output_package),
             ),
@@ -163,7 +163,7 @@ def generate_code(request: CodeGeneratorRequest) -> CodeGeneratorResponse:
     } - output_paths
 
     for init_file in init_files:
-        response.file.append(CodeGeneratorResponseFile(name=str(init_file)))
+        response.file.append(CodeGeneratorResponseFile(name=init_file.as_posix()))
 
     response.file.append(
         CodeGeneratorResponseFile(
